@@ -58,7 +58,7 @@ public class DungeonGenerator : NetworkBehaviour
     private int currentSpawnedTiles;
 
     [Header("Current Generation")]
-    private List<Vector2Int> freeMazeCoords = new List<Vector2Int>();
+    public List<Vector2Int> freeMazeCoords = new List<Vector2Int>();
     private Dictionary<Vector2Int, MazeWall> usedMazeCoords = new();
 
 
@@ -236,7 +236,7 @@ public class DungeonGenerator : NetworkBehaviour
                 new_coord,
                 newWall
             );
-
+            freeMazeCoords.Remove(new_coord);
 
             SpawnWall(new_coord, curr_direction, ref spawnedWalls);
 

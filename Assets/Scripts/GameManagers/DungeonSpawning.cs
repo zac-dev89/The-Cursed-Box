@@ -8,7 +8,8 @@ public class DungeonSpawning : NetworkBehaviour
     public static DungeonSpawning Instance;
 
     [Header("Dungeon Spawn PTs")]
-    public List<Transform> spawnPoints;
+    public Transform victimSpawnPT;
+    public List<Transform> hunterSpawnPTs;
 
 
 
@@ -21,24 +22,13 @@ public class DungeonSpawning : NetworkBehaviour
     }
 
 
-    public List<Transform> GetDungeonSpawnPTs()
-    {
-        List<Transform> newPlayerSpawnPoints = new List<Transform>();
-        List<Transform> tempSpawnPoints = new List<Transform>(spawnPoints);
-
-        int dungeonVictimIndex = Random.Range(0, spawnPoints.Count);
-
-        newPlayerSpawnPoints.Add(tempSpawnPoints[dungeonVictimIndex]);
-        tempSpawnPoints.RemoveAt(dungeonVictimIndex);
-
-        for (int i = 0; i < PlayerManager.Instance.players.Count - 1; i++)
-        {
-            int dungeonHunterIndex = Random.Range(0, tempSpawnPoints.Count);
-            newPlayerSpawnPoints.Add(tempSpawnPoints[dungeonHunterIndex]);
-            tempSpawnPoints.RemoveAt(dungeonHunterIndex);
-        }
-        
-        return newPlayerSpawnPoints;
+    public List<Transform> GetHunterDungeonSpawnPTs()
+    {        
+        return hunterSpawnPTs;
     }
-   
+    
+    public Transform GetVictimDungeonSpawnPT()
+    {
+        return victimSpawnPT;
+    }
 }

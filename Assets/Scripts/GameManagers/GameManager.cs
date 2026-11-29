@@ -170,22 +170,19 @@ public class GameManager : NetworkBehaviour
 
     #region Dungeon Gameplay
     [SyncVar] public bool allDungeonPlayersReady;
-    List<Transform> curr_DungeonSpawnPTs = new List<Transform>();
     NetworkIdentity curr_DungeonVictim;
 
     [Server]
     public void ServerDeployVictimIntoDungeon(NetworkIdentity dungeonVictim)
     {
-        curr_DungeonSpawnPTs.Clear();
-        curr_DungeonSpawnPTs = DungeonSpawning.Instance.GetDungeonSpawnPTs();
-
         allDungeonPlayersReady = false;
+        Transform victimSpawnPT = DungeonSpawning.Instance.GetVictimDungeonSpawnPT();
 
         curr_DungeonVictim = dungeonVictim;
         PlayerGameState tempPGS = dungeonVictim.GetComponent<PlayerGameState>();
 
         tempPGS.ServerEndPlayerTurn();
-        tempPGS.ServerSpawnVictimInDungeon(curr_DungeonSpawnPTs[0].position, curr_DungeonSpawnPTs[0].rotation);
+        tempPGS.ServerSpawnVictimInDungeon(victimSpawnPT.position, victimSpawnPT.rotation);
         
         cursedBoxStation.ServerHideCursedBoxStation();
     }
@@ -193,8 +190,10 @@ public class GameManager : NetworkBehaviour
     [Server]
     public void ServerDeployHuntersIntoDungeon()
     {
-        int hunterSpawnPTIndex = 1;
+        int hunterSpawnPTIndex = 0;
         int hunterIndex = 0;
+
+        List<Transform> hunterSpawnPTs = DungeonSpawning.Instance.GetHunterDungeonSpawnPTs();
 
         foreach (NetworkIdentity hunter in PlayerManager.Instance.players)
         {
@@ -206,8 +205,8 @@ public class GameManager : NetworkBehaviour
                 
                 tempPDH.dungeonHunterMonitor = dungeonHunterMonitors[PlayerManager.Instance.players.IndexOf(hunter)];
                 tempPDH.dungeonHunter = dungeonHunters[hunterIndex];
-                tempPDH.hunterSpawnPOS = curr_DungeonSpawnPTs[hunterSpawnPTIndex].position;
-                tempPDH.hunterSpawnROT = curr_DungeonSpawnPTs[hunterSpawnPTIndex].rotation;
+                tempPDH.hunterSpawnPOS = hunterSpawnPTs[hunterSpawnPTIndex].position;
+                tempPDH.hunterSpawnROT = hunterSpawnPTs[hunterSpawnPTIndex].rotation;
 
                 hunterPGS.ServerSpawnHunterInDungeon(tempPDH);
 

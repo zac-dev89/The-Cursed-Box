@@ -851,10 +851,11 @@ MonoBehaviour:
   maxGapsPerBranch: 6
   dungeonCenterPT: {fileID: 1204720834}
   tileSize: 2
-  gridX: 26
+  gridX: 25
   gridY: 30
-  wallsBoundaryX: 3
-  wallsBoundaryY: 0
+  wallsBoundaryX: 2
+  wallsBoundaryY: 1
+  freeMazeCoords: []
 --- !u!4 &1913384469
 Transform:
   m_ObjectHideFlags: 0
