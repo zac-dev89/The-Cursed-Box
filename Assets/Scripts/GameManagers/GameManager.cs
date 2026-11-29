@@ -37,9 +37,10 @@ public class GameManager : NetworkBehaviour
 
     [Space]
 
-    public int victimDungeonSurvivalTime = 30;
+    public int victimDungeonSurvivalTime = 40;
+    public int victimDungeonEscapeTime = 20;
     [SyncVar(hook = nameof(OnDungeonTimerUpdate))] private int curr_victimDungeonSurvivalTimer;
-
+    [SyncVar] private int curr_victimDungeonEscapeTimer;
 
     private void Awake()
     {
@@ -264,6 +265,11 @@ public class GameManager : NetworkBehaviour
         {
             yield return new WaitForSeconds(1f);
             curr_victimDungeonSurvivalTimer = Mathf.Clamp(curr_victimDungeonSurvivalTimer - 1, 0, victimDungeonSurvivalTime);
+
+            if (curr_victimDungeonSurvivalTimer == 0)
+            {
+                ServerEscapeDungeonGameplay();
+            }
         }
     }
     private void OnDungeonTimerUpdate(int oldValue, int newValue)
@@ -279,11 +285,21 @@ public class GameManager : NetworkBehaviour
     [Server]
     private void ServerEscapeDungeonGameplay()
     {
+        // Disable all hunters in level
 
+        // Player has 20 seconds to find their way back to their seat to escape dungeon
+        curr_victimDungeonEscapeTimer = victimDungeonEscapeTime;
+        StartCoroutine(EscapeDungeonTimer());
     }
 
     IEnumerator EscapeDungeonTimer()
     {
+        while (curr_victimDungeonEscapeTimer > 0)
+        {
+            yield return new WaitForSeconds(1f);
+
+            curr_victimDungeonEscapeTimer = Mathf.Clamp(curr_victimDungeonEscapeTimer - 1, 0, victimDungeonEscapeTime);
+        }
         yield return null;
     }
 

@@ -562,7 +562,7 @@ public class PlayerGameState : NetworkBehaviour
         
         if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
         {
-            playerController.OnDungeonVictimInitialized();
+            playerController.OnDungeonVictimInitialized(dungeonVictimData);
             CmdReportVictimReadyInDungeon();
         }
         else if (playerType == PlayerType.AIControlled && NetworkServer.active)

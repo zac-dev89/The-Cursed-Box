@@ -1693,7 +1693,7 @@ MonoBehaviour:
   tabletopFOV: 60
   tabletopFocusFOV: 45
   tabletopCameraTiltAngle: 3
-  dungeonVictimFOV: 60
+  dungeonVictimFOV: 70
   dungeonVictimFocusFOV: 45
   dungeonVictimCameraTiltAngle: 4
   dungeonVictimWalkSpeed: 5

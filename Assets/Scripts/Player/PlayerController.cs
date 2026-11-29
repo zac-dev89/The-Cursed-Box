@@ -446,10 +446,13 @@ public class PlayerController : NetworkBehaviour
     public Vector3 dungeonVictimVelocity;
 
 
-    public void OnDungeonVictimInitialized()
+    public void OnDungeonVictimInitialized(PlayerDungeonVictim dungeonVictimData)
     {
         if (focusingCorutine != null) StopCoroutine(focusingCorutine);
-        LerpCameraRotation(Quaternion.Euler(0,0,0), dungeonVictimFOV, .5f);
+        
+        camera.fieldOfView = dungeonVictimFOV;
+        FPSCamera.localRotation = Quaternion.Euler(0,0,0);
+        transform.rotation = dungeonVictimData.victimSpawnROT;
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
