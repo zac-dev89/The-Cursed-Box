@@ -61,6 +61,14 @@ public struct PlayerDungeonVictim
 {
     public Vector3 victimSpawnPOS;
     public Quaternion victimSpawnROT;
+    public bool leaveDungeonMode;
+    public bool hasReturnedToSeat;
+}
+
+[System.Serializable]
+public struct PlayerEscapeDungeon
+{
+    public bool hasArrivedAtDungeonSeat;
 }
 
 [System.Serializable]
@@ -275,18 +283,19 @@ public class PlayerGameState : NetworkBehaviour
 
     private void OnEntirePlayerState(EntirePlayerState oldValue, EntirePlayerState newValue)
     {
-        if (newValue.playerState == PlayerState.Tabletop && !oldValue.Equals(newValue.playerState))
+        if (newValue.playerState == PlayerState.Tabletop && !oldValue.Equals(newValue))
         {
             OnTabletopTurn(oldValue.playerTabletopTurn, newValue.playerTabletopTurn);
         }
-        else if (newValue.playerState == PlayerState.DungeonHunter && !oldValue.Equals(newValue.playerState))
+        else if (newValue.playerState == PlayerState.DungeonHunter && !oldValue.Equals(newValue))
         {
             OnDungeonHunter(oldValue.playerDungeonHunterData, newValue.playerDungeonHunterData);
         }
-        else if (newValue.playerState == PlayerState.DungeonVictim && !oldValue.Equals(newValue.playerState))
+        else if (newValue.playerState == PlayerState.DungeonVictim && !oldValue.Equals(newValue))
         {
             OnDungeonVictim(oldValue.playerDungeonVictimData, newValue.playerDungeonVictimData);
         }
+
     }
 
 
@@ -555,20 +564,29 @@ public class PlayerGameState : NetworkBehaviour
     {
         // Dungeon Victim Ready
 
-        transform.position = dungeonVictimData.victimSpawnPOS;
-        transform.rotation = dungeonVictimData.victimSpawnROT;
+        if (!dungeonVictimData.leaveDungeonMode) // Surviving the hunters
+        {
+            transform.position = dungeonVictimData.victimSpawnPOS;
+            transform.rotation = dungeonVictimData.victimSpawnROT;
 
-        flashLight.enabled = true;
+            flashLight.enabled = true;
+
+            if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
+            {
+                playerController.OnDungeonVictimInitialized(dungeonVictimData);
+                CmdReportVictimReadyInDungeon();
+            }
+            else if (playerType == PlayerType.AIControlled && NetworkServer.active)
+            {
+                ServerReportVictimReadyInDungeon();
+            }
+        }
+
+        else // Escaping the dungeon
+        {
+            OnLeaveDungeonGameplay();
+        }
         
-        if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
-        {
-            playerController.OnDungeonVictimInitialized(dungeonVictimData);
-            CmdReportVictimReadyInDungeon();
-        }
-        else if (playerType == PlayerType.AIControlled && NetworkServer.active)
-        {
-            ServerReportVictimReadyInDungeon();
-        }
     }
 
     [ClientRpc]
@@ -663,9 +681,30 @@ public class PlayerGameState : NetworkBehaviour
         if (isLocalPlayer && playerType == PlayerType.PlayerControlled) playerController.characterController.enabled = true;
     }
 
+
+
     #endregion
 
+    #region Escape Dungeon Gameplay
+    // RETURN BACK TO DUNGEON CHAIR
+    [Server]
+    public void ServerActivateLeaveDungeonGameplay()
+    {
+        EntirePlayerState temp_EPS = entirePlayerState;
+        temp_EPS.playerDungeonVictimData.leaveDungeonMode = true;
+        entirePlayerState = temp_EPS;
+    }
 
+    public void OnLeaveDungeonGameplay()
+    {
+        if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
+        {
+            playerController.OnLeaveDungeonStarted();
+        }
+    }
+
+
+    #endregion
 
     #region Dungeon Hunter Gameplay
 
@@ -738,6 +777,8 @@ public class PlayerGameState : NetworkBehaviour
 
 
     #endregion
+
+
 
     #endregion
 }

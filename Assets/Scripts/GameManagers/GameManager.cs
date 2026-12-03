@@ -40,7 +40,7 @@ public class GameManager : NetworkBehaviour
     public int victimDungeonSurvivalTime = 40;
     public int victimDungeonEscapeTime = 20;
     [SyncVar(hook = nameof(OnDungeonTimerUpdate))] private int curr_victimDungeonSurvivalTimer;
-    [SyncVar] private int curr_victimDungeonEscapeTimer;
+    [SyncVar(hook = nameof(OnEscapeDungeonTimer))] private int curr_victimDungeonEscapeTimer;
 
     private void Awake()
     {
@@ -282,6 +282,8 @@ public class GameManager : NetworkBehaviour
         temp_player.GetComponent<GameplayUIHandler>().UpdateDungeonVictimObjectiveTimer(newValue);
     }
 
+    // ESCAPE DUNGEON GAMEPLAY
+
     [Server]
     private void ServerEscapeDungeonGameplay()
     {
@@ -289,6 +291,7 @@ public class GameManager : NetworkBehaviour
 
         // Player has 20 seconds to find their way back to their seat to escape dungeon
         curr_victimDungeonEscapeTimer = victimDungeonEscapeTime;
+        curr_DungeonVictim.GetComponent<PlayerGameState>().ServerActivateLeaveDungeonGameplay();
         StartCoroutine(EscapeDungeonTimer());
     }
 
@@ -299,8 +302,21 @@ public class GameManager : NetworkBehaviour
             yield return new WaitForSeconds(1f);
 
             curr_victimDungeonEscapeTimer = Mathf.Clamp(curr_victimDungeonEscapeTimer - 1, 0, victimDungeonEscapeTime);
+
+            if (curr_victimDungeonEscapeTimer == 0)
+            {
+                // Kill player
+            }
         }
-        yield return null;
+    }
+
+    private void OnEscapeDungeonTimer(int oldValue, int newValue)
+    {
+        NetworkIdentity temp_player = NetworkClient.localPlayer;
+
+        if (temp_player == null) return;
+
+        temp_player.GetComponent<GameplayUIHandler>().UpdateDungeonVictimObjectiveTimer(newValue);
     }
 
     #endregion
