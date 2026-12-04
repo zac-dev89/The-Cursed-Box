@@ -283,6 +283,9 @@ MonoBehaviour:
   - {fileID: 6697757221375349563, guid: 5492f347f1a5f53408fb4164c012dc1d, type: 3}
   - {fileID: 6697757221375349563, guid: 9664783c2e44a274e9d175a42253f12a, type: 3}
   - {fileID: 6697757221375349563, guid: 4221261ba42f0904a8d073f0868e2a6c, type: 3}
+  spawnableGaps:
+  - {fileID: 9080628542942235486, guid: 7d50724ede047a942a01b186eee4331c, type: 3}
+  - {fileID: 5097352735309567867, guid: c7cc2f00bf9e6724e90e892b0e7a2487, type: 3}
 --- !u!1 &574072376
 GameObject:
   m_ObjectHideFlags: 0

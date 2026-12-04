@@ -25,6 +25,7 @@ public class GameManager : NetworkBehaviour
 
 
     [Header("Tabletop")]
+    public List<NetworkIdentity> tabletopSeats = new List<NetworkIdentity>();
     [SyncVar] public int currentPlayerTurn = 0;
     private int totalTurns = 0;
     [SyncVar] public int currentRound = 1;
@@ -321,4 +322,10 @@ public class GameManager : NetworkBehaviour
 
     #endregion
 
+
+    public NetworkIdentity GetPlayerChair(NetworkIdentity player)
+    {
+        int playerIndex = PlayerManager.Instance.players.IndexOf(player);
+        return tabletopSeats[playerIndex];
+    }
 }

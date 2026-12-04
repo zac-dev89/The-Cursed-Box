@@ -6,6 +6,7 @@ using Mirror;
 public class RegisterSpawnables : MonoBehaviour
 {
     public List<GameObject> spawnableItems;
+    public List<GameObject> spawnableGaps;
 
     private void Start()
     {
@@ -16,6 +17,11 @@ public class RegisterSpawnables : MonoBehaviour
         for (int i = 0; i < spawnableItems.Count; i++)
         {
             NetworkManager.singleton.spawnPrefabs.Add(spawnableItems[i]);
+        }
+
+        for (int i = 0; i < spawnableGaps.Count; i++)
+        {
+            NetworkManager.singleton.spawnPrefabs.Add(spawnableGaps[i]);
         }
     }
 }

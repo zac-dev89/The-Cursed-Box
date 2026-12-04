@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerSpawnPT2
       objectReference: {fileID: 0}
+    - target: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+      propertyPath: sceneId
+      value: 2907314425
+      objectReference: {fileID: 0}
     - target: {fileID: 7648282807673418334, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
       propertyPath: m_Name
       value: PlayerChair2
@@ -185,6 +189,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1607349085669218437, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
   m_PrefabInstance: {fileID: 14284929}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &14284931 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+  m_PrefabInstance: {fileID: 14284929}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
 --- !u!1 &23460617
 GameObject:
   m_ObjectHideFlags: 0
@@ -1086,6 +1101,11 @@ MonoBehaviour:
   cursedBoxStation: {fileID: 1977872509}
   hasGameStarted: 0
   gameState: 0
+  tabletopSeats:
+  - {fileID: 1271441610}
+  - {fileID: 14284931}
+  - {fileID: 1522267079}
+  - {fileID: 1485086145}
   currentPlayerTurn: 0
   currentRound: 1
   direction: 1
@@ -1099,6 +1119,7 @@ MonoBehaviour:
   - {fileID: 1931401243}
   - {fileID: 1310613021}
   victimDungeonSurvivalTime: 30
+  victimDungeonEscapeTime: 20
   allDungeonPlayersReady: 0
 --- !u!114 &873780336
 MonoBehaviour:
@@ -1550,6 +1571,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerSpawnPT1
       objectReference: {fileID: 0}
+    - target: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+      propertyPath: sceneId
+      value: 1996922309
+      objectReference: {fileID: 0}
     - target: {fileID: 7648282807673418334, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
       propertyPath: m_Name
       value: PlayerChair1
@@ -1564,6 +1589,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1607349085669218437, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
   m_PrefabInstance: {fileID: 1271441608}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1271441610 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+  m_PrefabInstance: {fileID: 1271441608}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
 --- !u!1 &1273531654
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,6 +2297,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerSpawnPT4
       objectReference: {fileID: 0}
+    - target: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+      propertyPath: sceneId
+      value: 2996056540
+      objectReference: {fileID: 0}
     - target: {fileID: 7648282807673418334, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
       propertyPath: m_Name
       value: PlayerChair4
@@ -2275,6 +2315,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1607349085669218437, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
   m_PrefabInstance: {fileID: 1485086143}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1485086145 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+  m_PrefabInstance: {fileID: 1485086143}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
 --- !u!1 &1518423436
 GameObject:
   m_ObjectHideFlags: 0
@@ -2440,6 +2491,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerSpawnPT3
       objectReference: {fileID: 0}
+    - target: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+      propertyPath: sceneId
+      value: 2127913693
+      objectReference: {fileID: 0}
     - target: {fileID: 7648282807673418334, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
       propertyPath: m_Name
       value: PlayerChair3
@@ -2454,6 +2509,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1607349085669218437, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
   m_PrefabInstance: {fileID: 1522267077}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1522267079 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7470034811186057633, guid: 1d4e4faff9bd86f4898e1be6e3ccdbe3, type: 3}
+  m_PrefabInstance: {fileID: 1522267077}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
 --- !u!1 &1589795885
 GameObject:
   m_ObjectHideFlags: 0

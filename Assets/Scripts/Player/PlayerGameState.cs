@@ -571,6 +571,12 @@ public class PlayerGameState : NetworkBehaviour
 
             flashLight.enabled = true;
 
+            NetworkIdentity playerChair = GameManager.Instance.GetPlayerChair(this.netIdentity);
+
+            playerChair.transform.position = dungeonVictimData.victimSpawnPOS;
+            playerChair.transform.rotation = dungeonVictimData.victimSpawnROT;
+
+
             if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
             {
                 playerController.OnDungeonVictimInitialized(dungeonVictimData);

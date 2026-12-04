@@ -490,7 +490,7 @@ public class DungeonGenerator : NetworkBehaviour
             Quaternion rotation = replacedWall.transform.rotation;
             Destroy(replacedWall);
 
-            if (isServer)
+            if (NetworkServer.active)
                 ServerSpawnGap(gapPrefab, position, rotation);
         }
 

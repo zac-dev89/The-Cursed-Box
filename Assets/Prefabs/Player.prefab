@@ -1694,7 +1694,7 @@ MonoBehaviour:
   tabletopFocusFOV: 45
   tabletopCameraTiltAngle: 3
   dungeonVictimFOV: 70
-  dungeonVictimFocusFOV: 45
+  dungeonVictimFocusFOV: 60
   dungeonVictimCameraTiltAngle: 4
   dungeonVictimWalkSpeed: 5
   dungeonVictimRunSpeed: 8
@@ -1768,6 +1768,8 @@ MonoBehaviour:
     playerDungeonVictimData:
       victimSpawnPOS: {x: 0, y: 0, z: 0}
       victimSpawnROT: {x: 0, y: 0, z: 0, w: 0}
+      leaveDungeonMode: 0
+      hasReturnedToSeat: 0
   isAlive: 0
   botMaterial: {fileID: 2100000, guid: a2f9cdc995d68e840ae8e5572be841ef, type: 2}
   botMeshRenderer: {fileID: 2138339462071530564}
