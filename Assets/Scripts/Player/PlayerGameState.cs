@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using Mirror;
 using System.Collections;
 using System.Collections.Generic;
@@ -62,19 +61,15 @@ public struct PlayerDungeonVictim
     public Vector3 victimSpawnPOS;
     public Quaternion victimSpawnROT;
     public bool leaveDungeonMode;
-    public bool hasReturnedToSeat;
+    public bool hasMadeItToSeat;
 }
 
-[System.Serializable]
-public struct PlayerEscapeDungeon
-{
-    public bool hasArrivedAtDungeonSeat;
-}
 
 [System.Serializable]
 public struct EntirePlayerState
 {
     public PlayerState playerState;
+    public NetworkIdentity playerChair;
     public PlayerTabletopTurn playerTabletopTurn;
     public PlayerDungeonHunter playerDungeonHunterData;
     public PlayerDungeonVictim playerDungeonVictimData;
@@ -214,12 +209,15 @@ public class PlayerGameState : NetworkBehaviour
 
         EntirePlayerState temp_EPS = entirePlayerState;
         temp_EPS.playerState = PlayerState.Tabletop;
+        temp_EPS.playerChair = GameManager.Instance.GetPlayerChair(this.netIdentity);
         entirePlayerState = temp_EPS;
 
         currentBloodAmount = maxBloodSacrifices;
 
         isAlive = true;
         currentTabletopLives = tabletopLives;
+
+
 
         if (debug_GivePlayerAllItems) DEBUG_ServerGivePlayerAllItems();
 
@@ -555,6 +553,7 @@ public class PlayerGameState : NetworkBehaviour
     {
         EntirePlayerState temp_EPS = entirePlayerState;
         temp_EPS.playerState = PlayerState.DungeonVictim;
+        temp_EPS.playerTabletopTurn = new PlayerTabletopTurn();
         temp_EPS.playerDungeonVictimData.victimSpawnPOS = spawnPosition;
         temp_EPS.playerDungeonVictimData.victimSpawnROT = spawnRotation;
         entirePlayerState = temp_EPS;
@@ -571,11 +570,12 @@ public class PlayerGameState : NetworkBehaviour
 
             flashLight.enabled = true;
 
-            NetworkIdentity playerChair = GameManager.Instance.GetPlayerChair(this.netIdentity);
+            NetworkIdentity playerChairID = entirePlayerState.playerChair;
+            TabletopSeat playerChair = playerChairID.GetComponent<TabletopSeat>();
+            playerChair.ShouldEnableInteractCollider(true);
 
-            playerChair.transform.position = dungeonVictimData.victimSpawnPOS;
-            playerChair.transform.rotation = dungeonVictimData.victimSpawnROT;
-
+            playerChairID.transform.position = dungeonVictimData.victimSpawnPOS;
+            playerChairID.transform.rotation = dungeonVictimData.victimSpawnROT;
 
             if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
             {
@@ -705,10 +705,19 @@ public class PlayerGameState : NetworkBehaviour
     {
         if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
         {
-            playerController.OnLeaveDungeonStarted();
+            playerController.OnLeaveDungeonGameplayStarted();
         }
     }
 
+    [Server]
+    public void ServerVictimEscapedDungeon()
+    {
+        EntirePlayerState temp_EPS = entirePlayerState;
+        temp_EPS.playerDungeonVictimData.hasMadeItToSeat = true;
+        temp_EPS.playerDungeonVictimData = new PlayerDungeonVictim();
+        temp_EPS.playerState = PlayerState.Tabletop;
+        entirePlayerState = temp_EPS;
+    }
 
     #endregion
 
@@ -722,6 +731,7 @@ public class PlayerGameState : NetworkBehaviour
     {
         EntirePlayerState temp_EPS = entirePlayerState;
         temp_EPS.playerState = PlayerState.DungeonHunter;
+        temp_EPS.playerTabletopTurn = new PlayerTabletopTurn();
         temp_EPS.playerDungeonHunterData = dungeonHunterData;
         entirePlayerState = temp_EPS;
 

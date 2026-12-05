@@ -1118,7 +1118,7 @@ MonoBehaviour:
   - {fileID: 148987702}
   - {fileID: 1931401243}
   - {fileID: 1310613021}
-  victimDungeonSurvivalTime: 30
+  victimDungeonSurvivalTime: 5
   victimDungeonEscapeTime: 20
   allDungeonPlayersReady: 0
 --- !u!114 &873780336

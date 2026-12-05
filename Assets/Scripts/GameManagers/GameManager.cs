@@ -7,7 +7,8 @@ public enum GameState
 {
     NONE,
     Tabletop,
-    Dungeon
+    Dungeon,
+    DungeonEscape
 }
 
 public class GameManager : NetworkBehaviour
@@ -240,6 +241,7 @@ public class GameManager : NetworkBehaviour
     [Server]
     private void ServerStartDungeonGameplay()
     {
+        gameState = GameState.Dungeon;
         allDungeonPlayersReady = true;
         curr_victimDungeonSurvivalTimer = victimDungeonSurvivalTime;
 
@@ -291,6 +293,7 @@ public class GameManager : NetworkBehaviour
         // Disable all hunters in level
 
         // Player has 20 seconds to find their way back to their seat to escape dungeon
+        gameState = GameState.DungeonEscape;
         curr_victimDungeonEscapeTimer = victimDungeonEscapeTime;
         curr_DungeonVictim.GetComponent<PlayerGameState>().ServerActivateLeaveDungeonGameplay();
         StartCoroutine(EscapeDungeonTimer());
@@ -320,6 +323,14 @@ public class GameManager : NetworkBehaviour
         temp_player.GetComponent<GameplayUIHandler>().UpdateDungeonVictimObjectiveTimer(newValue);
     }
 
+    [Server]
+    public void ServerVictimEscapedDungeon(NetworkIdentity dungeonVictim)
+    {
+        gameState = GameState.Tabletop;
+        
+        PlayerGameState dungeonVictimPGS = dungeonVictim.GetComponent<PlayerGameState>();
+        dungeonVictimPGS.ServerVictimEscapedDungeon();
+    }
     #endregion
 
 

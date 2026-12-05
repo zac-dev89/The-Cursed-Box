@@ -615,7 +615,7 @@ public class PlayerController : NetworkBehaviour
         return playerGameState.isMovingThroughGap || !playerGameState.isAlive;
     }
 
-    public void OnLeaveDungeonStarted()
+    public void OnLeaveDungeonGameplayStarted()
     {
         gameplayUIHandler.UpdateDungeonVictimObjective("OBJECTIVE: RETURN TO YOUR SEAT");
         gameplayUIHandler.UpdateDungeonVictimObjectiveTimer(GameManager.Instance.victimDungeonEscapeTime);
