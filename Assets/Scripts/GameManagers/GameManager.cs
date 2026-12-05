@@ -334,9 +334,8 @@ public class GameManager : NetworkBehaviour
     #endregion
 
 
-    public NetworkIdentity GetPlayerChair(NetworkIdentity player)
+    public NetworkIdentity GetPlayerChair(int seatIndex)
     {
-        int playerIndex = PlayerManager.Instance.players.IndexOf(player);
-        return tabletopSeats[playerIndex];
+        return tabletopSeats[seatIndex];
     }
 }

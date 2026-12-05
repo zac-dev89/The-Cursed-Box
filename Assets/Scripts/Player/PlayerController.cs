@@ -165,10 +165,10 @@ public class PlayerController : NetworkBehaviour
         if (focusingCorutine != null) StopCoroutine(focusingCorutine);
         focusingCorutine = StartCoroutine(PlayerCameraFocusing(lookAtRot, zoom, duration, true));
     }
-    public void ExitFocus(float duration)
+    public void ExitFocus(float duration, float originalFOV)
     {
         if (focusingCorutine != null) StopCoroutine(focusingCorutine);
-        focusingCorutine = StartCoroutine(PlayerCameraFocusing(transform.rotation, tabletopFOV, duration, false));
+        focusingCorutine = StartCoroutine(PlayerCameraFocusing(transform.rotation, originalFOV, duration, false));
     }
 
     IEnumerator PlayerCameraFocusing(Quaternion targetRot, float targetFOV, float duration, bool isLocalRot)
@@ -270,8 +270,8 @@ public class PlayerController : NetworkBehaviour
         }
         else
         {
-            // Stops camera rotation initially
-            ExitFocus(.5f);
+            // Stop camera rotation initially
+            ExitFocus(.5f, tabletopFOV);
             gameplayUIHandler.ToggleNonTabletopTurnPanel();
 
             Cursor.lockState = CursorLockMode.Locked;
@@ -452,7 +452,6 @@ public class PlayerController : NetworkBehaviour
         
         camera.fieldOfView = dungeonVictimFOV;
         FPSCamera.localRotation = Quaternion.Euler(0,0,0);
-        transform.rotation = dungeonVictimData.victimSpawnROT;
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
@@ -619,6 +618,11 @@ public class PlayerController : NetworkBehaviour
     {
         gameplayUIHandler.UpdateDungeonVictimObjective("OBJECTIVE: RETURN TO YOUR SEAT");
         gameplayUIHandler.UpdateDungeonVictimObjectiveTimer(GameManager.Instance.victimDungeonEscapeTime);
+    }
+
+    public void OnEscapedDungeon()
+    {
+        FPSCamera.localRotation = Quaternion.Euler(Vector3.zero);
     }
     #endregion
 

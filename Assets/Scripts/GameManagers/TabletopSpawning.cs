@@ -8,7 +8,6 @@ public class TabletopSpawning : NetworkBehaviour
     public static TabletopSpawning Instance;
 
     [Header("Tabletop Spawn Points")]
-    public List<Transform> seatsPoints;
     private int nonHostPlayerSpawnIndex = 1;
 
     private void Awake()
@@ -35,9 +34,4 @@ public class TabletopSpawning : NetworkBehaviour
             nonHostPlayerSpawnIndex++;
         }
     }
-    public Transform GetSeatFromIndex(int index)
-    {
-        return seatsPoints[index];
-    }
-
 }

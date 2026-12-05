@@ -190,7 +190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1607349085669218437}
   m_Layer: 0
-  m_Name: PlayerSpawnPT
+  m_Name: PlayerSeatPT
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -372,6 +372,9 @@ MonoBehaviour:
   syncMode: 0
   syncInterval: 0
   interactCollider: {fileID: 8762159669046620005}
+  playerSeatPT: {fileID: 1607349085669218437}
+  tabletopChairPos: {x: 0, y: 0, z: 0}
+  tabletopChairRot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &8762159669046620005
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -162,8 +162,7 @@ public class PlayerGameState : NetworkBehaviour
 
     void OnTableTopSeatInitialized(int oldValue, int newValue)
     {
-        Transform seat = TabletopSpawning.Instance.GetSeatFromIndex(newValue);
-
+        Transform seat = GameManager.Instance.GetPlayerChair(newValue).GetComponent<TabletopSeat>().playerSeatPT;
 
         Debug.Log($"Seat Index is {newValue}");
         transform.position = seat.position;
@@ -209,7 +208,7 @@ public class PlayerGameState : NetworkBehaviour
 
         EntirePlayerState temp_EPS = entirePlayerState;
         temp_EPS.playerState = PlayerState.Tabletop;
-        temp_EPS.playerChair = GameManager.Instance.GetPlayerChair(this.netIdentity);
+        temp_EPS.playerChair = GameManager.Instance.GetPlayerChair(tabletopSeatIndex);
         entirePlayerState = temp_EPS;
 
         currentBloodAmount = maxBloodSacrifices;
@@ -565,9 +564,6 @@ public class PlayerGameState : NetworkBehaviour
 
         if (!dungeonVictimData.leaveDungeonMode) // Surviving the hunters
         {
-            transform.position = dungeonVictimData.victimSpawnPOS;
-            transform.rotation = dungeonVictimData.victimSpawnROT;
-
             flashLight.enabled = true;
 
             NetworkIdentity playerChairID = entirePlayerState.playerChair;
@@ -576,6 +572,9 @@ public class PlayerGameState : NetworkBehaviour
 
             playerChairID.transform.position = dungeonVictimData.victimSpawnPOS;
             playerChairID.transform.rotation = dungeonVictimData.victimSpawnROT;
+
+            transform.position = playerChair.playerSeatPT.position;
+            transform.rotation = playerChair.playerSeatPT.rotation;
 
             if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
             {
@@ -717,6 +716,38 @@ public class PlayerGameState : NetworkBehaviour
         temp_EPS.playerDungeonVictimData = new PlayerDungeonVictim();
         temp_EPS.playerState = PlayerState.Tabletop;
         entirePlayerState = temp_EPS;
+
+        RpcVictimEscapedDungeon(entirePlayerState);
+    }
+
+    // This is where the animation/ delay will be before arriving to table
+    [ClientRpc]
+    private void RpcVictimEscapedDungeon(EntirePlayerState newEPS)
+    {
+        if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
+        {
+            playerController.characterController.enabled = false;
+        }
+
+        entirePlayerState = newEPS;
+
+        NetworkIdentity playerChairID = entirePlayerState.playerChair;
+        TabletopSeat playerChair = playerChairID.GetComponent<TabletopSeat>();
+        playerChair.ShouldEnableInteractCollider(false);
+
+        playerChairID.transform.position = playerChair.tabletopChairPos;
+        playerChairID.transform.rotation = playerChair.tabletopChairRot;
+
+        flashLight.enabled = false;
+
+        transform.position = playerChair.playerSeatPT.position;
+        transform.rotation = playerChair.playerSeatPT.rotation;
+
+        if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
+        {
+            FPSCamera.eulerAngles = Vector3.zero;
+            //playerController.OnEscapedDungeon();
+        }
     }
 
     #endregion

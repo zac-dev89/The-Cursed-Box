@@ -7,6 +7,17 @@ public class TabletopSeat : Interactable
 {
     [Header("Main References")]
     public Collider interactCollider;
+    public Transform playerSeatPT;
+
+    [Header("Tabletop")]
+    public Vector3 tabletopChairPos;
+    public Quaternion tabletopChairRot;
+
+    private void Start()
+    {
+        tabletopChairPos = transform.position;
+        tabletopChairRot = transform.rotation;
+    }
 
     public void ShouldEnableInteractCollider(bool shouldEnable)
     {
