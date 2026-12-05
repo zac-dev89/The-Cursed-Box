@@ -623,6 +623,7 @@ public class PlayerController : NetworkBehaviour
     public void OnEscapedDungeon()
     {
         FPSCamera.localRotation = Quaternion.Euler(Vector3.zero);
+        gameplayUIHandler.ToggleTabletopPanel();
     }
     #endregion
 

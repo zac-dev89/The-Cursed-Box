@@ -44,6 +44,9 @@ public class GameManager : NetworkBehaviour
     [SyncVar(hook = nameof(OnDungeonTimerUpdate))] private int curr_victimDungeonSurvivalTimer;
     [SyncVar(hook = nameof(OnEscapeDungeonTimer))] private int curr_victimDungeonEscapeTimer;
 
+    private Coroutine dungeonTimerCoroutine;
+    private Coroutine dungeonEscapeTimerCoroutine;
+
     private void Awake()
     {
         if (Instance == null)
@@ -259,7 +262,8 @@ public class GameManager : NetworkBehaviour
             }
         }
 
-        StartCoroutine(DungeonHuntTimer());
+        if (dungeonTimerCoroutine != null) StopCoroutine(dungeonTimerCoroutine);
+        dungeonTimerCoroutine = StartCoroutine(DungeonHuntTimer());
     }
 
     IEnumerator DungeonHuntTimer()
@@ -291,12 +295,23 @@ public class GameManager : NetworkBehaviour
     private void ServerEscapeDungeonGameplay()
     {
         // Disable all hunters in level
+        foreach (NetworkIdentity hunterPlayer in PlayerManager.Instance.players)
+        {
+            if (hunterPlayer == curr_DungeonVictim) continue;
+
+            PlayerGameState hunterPlayerPGS = hunterPlayer.GetComponent<PlayerGameState>();
+            PlayerDungeonHunter prevPDH = hunterPlayerPGS.entirePlayerState.playerDungeonHunterData;
+            hunterPlayerPGS.ServerEjectHunterFromDungeon(prevPDH);
+
+        }
 
         // Player has 20 seconds to find their way back to their seat to escape dungeon
         gameState = GameState.DungeonEscape;
         curr_victimDungeonEscapeTimer = victimDungeonEscapeTime;
         curr_DungeonVictim.GetComponent<PlayerGameState>().ServerActivateLeaveDungeonGameplay();
-        StartCoroutine(EscapeDungeonTimer());
+
+        if (dungeonEscapeTimerCoroutine != null) StopCoroutine(dungeonEscapeTimerCoroutine);
+        dungeonEscapeTimerCoroutine = StartCoroutine(EscapeDungeonTimer());
     }
 
     IEnumerator EscapeDungeonTimer()
@@ -330,6 +345,11 @@ public class GameManager : NetworkBehaviour
         
         PlayerGameState dungeonVictimPGS = dungeonVictim.GetComponent<PlayerGameState>();
         dungeonVictimPGS.ServerVictimEscapedDungeon();
+
+        StopCoroutine(dungeonEscapeTimerCoroutine);
+        curr_DungeonVictim = null;
+
+        ServerStartSwitchPlayerTurn();
     }
     #endregion
 

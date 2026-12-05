@@ -745,8 +745,7 @@ public class PlayerGameState : NetworkBehaviour
 
         if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
         {
-            FPSCamera.eulerAngles = Vector3.zero;
-            //playerController.OnEscapedDungeon();
+            playerController.OnEscapedDungeon();
         }
     }
 
@@ -821,7 +820,29 @@ public class PlayerGameState : NetworkBehaviour
         GameManager.Instance.ServerCheckAllDungeonPlayersSetUp();
     }
 
+    [Server]
+    public void ServerEjectHunterFromDungeon(PlayerDungeonHunter prevHunterData)
+    {
+        EntirePlayerState temp_EPS = entirePlayerState;
+        temp_EPS.playerState = PlayerState.Tabletop;
+        temp_EPS.playerTabletopTurn = new PlayerTabletopTurn();
+        temp_EPS.playerDungeonHunterData = new PlayerDungeonHunter();
+        entirePlayerState = temp_EPS;
 
+        NetworkIdentity hunterID = prevHunterData.dungeonHunter;
+        NetworkIdentity hunterMonitorID = prevHunterData.dungeonHunterMonitor;
+
+        if (isOwned)
+        {
+            hunterID.RemoveClientAuthority();
+        }
+
+        HunterMonitor hunterMonitor = hunterMonitorID.GetComponent<HunterMonitor>();
+        hunterMonitor.ShouldShowMonitor(false);
+
+        Hunter hunter = hunterID.GetComponent<Hunter>();
+        hunter.ShouldShowHunterCam(false);
+    }
 
     #endregion
 
