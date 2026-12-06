@@ -19,6 +19,7 @@ public class CursedBoxStation : Interactable
     [Header("Station Gameplay Settings")]
     public float stationTurnAnimDuration;
     public bool stationInteractCooldown;
+    private bool stationPlayable;
 
     [Space]
 
@@ -69,49 +70,22 @@ public class CursedBoxStation : Interactable
 
     private void Start()
     {
-        ShouldShowStation(false);
-    }
-
-
-
-    #region Initializing Cursed Box Station
-
-    [Server]
-    public void ServerInitializeCursedBoxStation()
-    {
-        currentDeathCardChance = deathCardChanceIncrement;
-        ServerRefreshCursedBox();
-        Invoke(nameof(ServerStartCursedBoxStation), 1.5f);
-    }
-
-    [Server]
-    private void ServerStartCursedBoxStation()
-    {
-        ServerStartPlayerTurnCooldown(1f);
-        RpcStartCursedBoxStation(GameManager.Instance.currentPlayerTurn);
-    }
-
-    [ClientRpc]
-    private void RpcStartCursedBoxStation(int currentPlayerTurn)
-    {
-        FaceTowardPlayer(currentPlayerTurn);
-
-        stationAnimator.PlayInFixedTime("StartCursedBoxStation", 0, 0);
-        stationAnimator.Update(0f);
-
         peekInsideCursedBoxText.gameObject.SetActive(false);
-        ShouldShowStation(true);
+        ShouldShowStationVisuals(false);
     }
 
-    public void ShouldShowStation(bool value)
+    [Server]
+    public void ServerInitializeCursedBox()
     {
-        for (int i = 0; i < stationObjects.Count; i++)
-        {
-            stationObjects[i].SetActive(value);
-        }
+        Invoke(nameof(ServerStartCursedBox), 1.5f);
     }
-    #endregion
 
+    [Server]
+    private void ServerStartCursedBox()
+    {
+        ServerShouldShowCursedBoxStation(true);
+        ServerStartSwitchPlayerTurn(true);
+    }
 
     #region Player Turns
 
@@ -230,16 +204,31 @@ public class CursedBoxStation : Interactable
     }
 
     [Server]
-    public void ServerHideCursedBoxStation()
+    public void ServerShouldShowCursedBoxStation(bool show)
     {
-        RpcHideCursedBoxStation();
+        stationPlayable = show;
+        RpcShouldShowCursedBoxStation(stationPlayable);
     }
     [ClientRpc]
-    private void RpcHideCursedBoxStation()
+    private void RpcShouldShowCursedBoxStation(bool show)
     {
-        stationAnimator.Play("EndCursedBoxStation");
+        if (show)
+        {
+            stationAnimator.PlayInFixedTime("StartCursedBoxStation", 0, 0f);
+        }
+        else
+        {
+            stationAnimator.PlayInFixedTime("EndCursedBoxStation", 0, 0f);
+        }
     }
-    
+    public void ShouldShowStationVisuals(bool value)
+    {
+        for (int i = 0; i < stationObjects.Count; i++)
+        {
+            stationObjects[i].SetActive(value);
+        }
+    }
+
 
     #endregion
 

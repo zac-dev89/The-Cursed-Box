@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2467383719294949435}
   - component: {fileID: 1634381451490390625}
+  - component: {fileID: 4779289133317227427}
   m_Layer: 0
   m_Name: GameStationAnimHolder
   m_TagString: Untagged
@@ -61,6 +62,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4779289133317227427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1110777151327361978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca4d96dc2525b648939b33302e64e80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursedBoxStationAnimEvents
+  cursedBoxStation: {fileID: 8158315558361949160}
 --- !u!1 &1326067382463114522
 GameObject:
   m_ObjectHideFlags: 0
@@ -421,6 +435,15 @@ MonoBehaviour:
   deathCardChanceIncrement: 10
   isDeathCard: 0
   currentDeathCardChance: 0
+  increaseDeathChanceItemInserted: 0
+  takeTwoLivesItemInserted: 0
+  skipTurnItemInserted: 0
+  drawTwiceItemInserted: 0
+  forceDrawItemInserted: 0
+  everyoneForceDrawItemInserted: 0
+  playerMustDrawTwice: 0
+  playerMustForceDraw: 0
+  everyoneMustForceDraw: 0
   gambleForItemTrigger: {fileID: 1326067382463114522}
   insertItemBoxItemTrigger: {fileID: 6493299122568286916}
   insertCursedBoxItemTrigger: {fileID: 8428901435935921002}

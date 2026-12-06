@@ -127,7 +127,8 @@ public class GameManager : NetworkBehaviour
 
             direction = Random.Range(0f, 1f) >= 0.5 ? 1 : -1;
             currentRound = 1;
-            cursedBoxStation.ServerInitializeCursedBoxStation();
+
+            cursedBoxStation.ServerInitializeCursedBox();
         }
         else
         {
@@ -190,7 +191,7 @@ public class GameManager : NetworkBehaviour
         tempPGS.ServerEndPlayerTurn();
         tempPGS.ServerSpawnVictimInDungeon(victimSpawnPT.position, victimSpawnPT.rotation);
         
-        cursedBoxStation.ServerHideCursedBoxStation();
+        cursedBoxStation.ServerShouldShowCursedBoxStation(false);
     }
 
     [Server]
@@ -349,6 +350,13 @@ public class GameManager : NetworkBehaviour
         StopCoroutine(dungeonEscapeTimerCoroutine);
         curr_DungeonVictim = null;
 
+        Invoke(nameof(ServerDelayCursedBoxAppearance), 1.5f);
+    }
+
+    [Server]
+    private void ServerDelayCursedBoxAppearance()
+    {
+        cursedBoxStation.ServerShouldShowCursedBoxStation(true);
         ServerStartSwitchPlayerTurn();
     }
     #endregion
