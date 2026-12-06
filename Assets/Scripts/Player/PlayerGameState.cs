@@ -777,7 +777,8 @@ public class PlayerGameState : NetworkBehaviour
         hunterMonitor.ShouldShowMonitor(true);
 
         NetworkIdentity hunterOBJ = dungeonHunterData.dungeonHunter;
-        hunterOBJ.transform.position = dungeonHunterData.hunterSpawnPOS;
+        hunterOBJ.transform.position = dungeonHunterData.hunterSpawnPOS + 
+            new Vector3(0f, GameManager.Instance.dungeonHunterHeight, 0f);
         hunterOBJ.transform.rotation = dungeonHunterData.hunterSpawnROT;
 
         Hunter hunter = hunterOBJ.GetComponent<Hunter>();

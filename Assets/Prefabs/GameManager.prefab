@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6724079457897805557
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4070957330962141264}
+  - component: {fileID: 9158170542749438686}
+  - component: {fileID: 7396938001339492543}
+  - component: {fileID: 6238781463598936705}
+  - component: {fileID: 1620302053652959746}
+  - component: {fileID: 7125173265051290290}
+  - component: {fileID: 555862190208618817}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4070957330962141264
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724079457897805557}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9158170542749438686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724079457897805557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 0
+  _assetId: 899456552
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
+--- !u!114 &7396938001339492543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724079457897805557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f65ded7c79bba0e499aaf0c0b463850c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  allPlayersReady: 0
+--- !u!114 &6238781463598936705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724079457897805557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 565f0e2e7b70aac4f9204615833c95ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TabletopSpawning
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+--- !u!114 &1620302053652959746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724079457897805557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa12c3135ef1b274c93d7ce67c0e90a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonSpawning
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  victimSpawnPT: {fileID: 0}
+  hunterSpawnPTs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!114 &7125173265051290290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724079457897805557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99333ffdd31675a439b9391bab0e4af3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  botPlayerPrefab: {fileID: 7231598557066289354, guid: dc3e5bb05b35e59409f21c1b71105c5c, type: 3}
+  cursedBoxStation: {fileID: 0}
+  hasGameStarted: 0
+  gameState: 0
+  tabletopSeats:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  currentPlayerTurn: 0
+  currentRound: 1
+  direction: 1
+  dungeonHunters:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  dungeonHunterMonitors:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  victimDungeonSurvivalTime: 40
+  victimDungeonEscapeTime: 20
+  dungeonHunterHeight: 2
+  allDungeonPlayersReady: 0
+--- !u!114 &555862190208618817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724079457897805557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6e186c792469a24981fdd91eccd301a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonGenerator
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  wall: {fileID: 2852575355874354059, guid: 95b0e22935373e74ea60a4a16e40b7a7, type: 3}
+  wall_corner: {fileID: 2852575355874354059, guid: faf522cd2500b834bbc2d7711b8bbe57, type: 3}
+  wall_gap: {fileID: 5097352735309567867, guid: c7cc2f00bf9e6724e90e892b0e7a2487, type: 3}
+  wall_crawlspace: {fileID: 9080628542942235486, guid: 7d50724ede047a942a01b186eee4331c, type: 3}
+  seed: 0
+  randomizeSeed: 1
+  minInitialStartPoints: 30
+  maxInitialStartPoints: 40
+  minBranchLength: 10
+  maxBranchLength: 20
+  turnChance: 25
+  gapChance: 0.1
+  minGapsPerBranch: 3
+  maxGapsPerBranch: 6
+  dungeonCenterPT: {fileID: 0}
+  tileSize: 2
+  gridX: 26
+  gridY: 30
+  wallsBoundaryX: 3
+  wallsBoundaryY: 0
+  freeMazeCoords: []

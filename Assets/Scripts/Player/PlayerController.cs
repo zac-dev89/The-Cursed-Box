@@ -205,6 +205,21 @@ public class PlayerController : NetworkBehaviour
 
     #endregion
 
+
+    public Vector2 GetMovementInput()
+    {
+        Vector2 movementInput = Vector2.zero;
+
+        if (Input.GetKey(Controls.moveForward)) movementInput.y = 1f;
+        else if (Input.GetKey(Controls.moveBackward)) movementInput.y = -1f;
+
+        if (Input.GetKey(Controls.moveRight)) movementInput.x = 1f;
+        else if (Input.GetKey(Controls.moveLeft)) movementInput.x = -1f;
+
+        return movementInput;
+    }
+
+
     #region Table Top Gameplay
 
     [Header("Tabletop Gameplay")]
@@ -423,7 +438,6 @@ public class PlayerController : NetworkBehaviour
     #endregion
 
 
-
     #region Dungeon Victim Gameplay
     [Header("Dungeon Victim")]
     public float dungeonVictimFOV = 70f;
@@ -551,12 +565,11 @@ public class PlayerController : NetworkBehaviour
     }
     private void DungeonVictimMovement()
     {
-        float inputX = Input.GetAxisRaw("Horizontal");
-        float inputZ = Input.GetAxisRaw("Vertical");
+        Vector2 moveInput = GetMovementInput();
 
         // Get movement direction relative to player facing.
-        inputDirection = transform.right * inputX
-                               + transform.forward * inputZ;
+        inputDirection = transform.right * moveInput.x
+                               + transform.forward * moveInput.y;
 
         inputDirection = Vector3.ClampMagnitude(inputDirection, 1f);
 
@@ -631,11 +644,13 @@ public class PlayerController : NetworkBehaviour
 
     #region Dungeon Hunter Gameplay
     [Header("Dungeon Hunter")]
-    private NetworkIdentity curr_hunter;
+    private NetworkIdentity curr_hunterID;
+    Hunter curr_hunter;
 
     public void OnDungeonHunterInitialized()
     {
-        curr_hunter = playerGameState.entirePlayerState.playerDungeonHunterData.dungeonHunter;
+        curr_hunterID = playerGameState.entirePlayerState.playerDungeonHunterData.dungeonHunter;
+        curr_hunter = curr_hunterID.GetComponent<Hunter>();
         FocusAtPoint(playerGameState.entirePlayerState.playerDungeonHunterData.dungeonHunterMonitor.transform, 30f, .5f);
     }
     public void OnDungeonHunterGameplayStarted()
@@ -643,13 +658,17 @@ public class PlayerController : NetworkBehaviour
         gameplayUIHandler.ToggleDungeonHunterPanel();
     }
 
-
     private void DungeonHunterGameplay()
     {
-        if (curr_hunter == null) return;
-        if (!curr_hunter.isOwned) return;
+        if (curr_hunterID == null) return;
+        if (!curr_hunterID.isOwned) return;
 
-        
+        HunterInput curr_hunterInput = new HunterInput();
+        curr_hunterInput.interactKeyDown = Input.GetKeyDown(Controls.primaryInteraction);
+        curr_hunterInput.lookInputX = Input.GetAxisRaw("Mouse X");
+        curr_hunterInput.movementInput = GetMovementInput();
+
+        curr_hunter.PlayerControlledHunter(curr_hunterInput);
     }
     #endregion
 }

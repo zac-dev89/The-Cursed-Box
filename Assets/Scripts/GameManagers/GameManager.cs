@@ -44,6 +44,10 @@ public class GameManager : NetworkBehaviour
     [SyncVar(hook = nameof(OnDungeonTimerUpdate))] private int curr_victimDungeonSurvivalTimer;
     [SyncVar(hook = nameof(OnEscapeDungeonTimer))] private int curr_victimDungeonEscapeTimer;
 
+    [Space]
+
+    public float dungeonHunterHeight = 2f;
+
     private Coroutine dungeonTimerCoroutine;
     private Coroutine dungeonEscapeTimerCoroutine;
 
