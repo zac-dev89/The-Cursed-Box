@@ -46,8 +46,6 @@ public class GameManager : NetworkBehaviour
 
     [Space]
 
-    public float dungeonHunterHeight = 2f;
-
     private Coroutine dungeonTimerCoroutine;
     private Coroutine dungeonEscapeTimerCoroutine;
 
