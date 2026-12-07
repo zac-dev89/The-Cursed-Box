@@ -1698,7 +1698,7 @@ MonoBehaviour:
   dungeonVictimCameraTiltAngle: 4
   dungeonVictimWalkSpeed: 5
   dungeonVictimRunSpeed: 8
-  dungeonVictimAcceleration: 30
+  dungeonVictimAcceleration: 40
   dungeonVictimDeceleration: 50
   dungeonVictimGravity: -20
   dungeonVictimVelocity: {x: 0, y: 0, z: 0}
@@ -1748,6 +1748,7 @@ MonoBehaviour:
   tabletopSeatIndex: -1
   entirePlayerState:
     playerState: 0
+    playerChair: {fileID: 0}
     playerTabletopTurn:
       inTurn: 0
       playerTabletopState: 0
@@ -1769,7 +1770,7 @@ MonoBehaviour:
       victimSpawnPOS: {x: 0, y: 0, z: 0}
       victimSpawnROT: {x: 0, y: 0, z: 0, w: 0}
       leaveDungeonMode: 0
-      hasReturnedToSeat: 0
+      hasMadeItToSeat: 0
   isAlive: 0
   botMaterial: {fileID: 2100000, guid: a2f9cdc995d68e840ae8e5572be841ef, type: 2}
   botMeshRenderer: {fileID: 2138339462071530564}

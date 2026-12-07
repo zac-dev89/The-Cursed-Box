@@ -19,10 +19,17 @@ public class BaseGap : Interactable
         CanInteractResult canInteract = new CanInteractResult();
 
         PlayerGameState PGS = playerRef.GetComponent<PlayerGameState>();
-
-        if (!PGS.isMovingThroughGap && !isGapBoardedUp && !inInteractionCooldown)
+        Hunter hunter = playerRef.GetComponent<Hunter>();
+     
+        if (PGS != null && !PGS.isMovingThroughGap && !isGapBoardedUp && !inInteractionCooldown) // Dungeon Victim
         {
             canInteract.canInteract = true;
+            canInteract.interactType = "MoveThrough";
+        }
+        else if (hunter != null && !hunter.isDestroyingGap && !isGapBoardedUp)
+        {
+            canInteract.canInteract = true;
+            canInteract.interactType = "Destroy";
         }
 
         return canInteract;
@@ -30,7 +37,12 @@ public class BaseGap : Interactable
 
     public override void ServerInteract(GameObject hitObject, NetworkIdentity playerRef)
     {
-        ServerMoveThroughGap(playerRef);
+        CanInteractResult interactResult = CanInteract(hitObject, playerRef);
+
+        if (interactResult.interactType == "MoveThrough")
+        {
+            ServerMoveThroughGap(playerRef);
+        }
     }
 
     [Server]

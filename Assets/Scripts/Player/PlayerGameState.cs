@@ -784,12 +784,14 @@ public class PlayerGameState : NetworkBehaviour
 
         hunterOBJ.transform.rotation = dungeonHunterData.hunterSpawnROT;
 
-        Hunter hunter = hunterOBJ.GetComponent<Hunter>();
-        hunter.ShouldShowHunterCam(true);
-
+        
         if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
         {
+            Hunter hunter = hunterOBJ.GetComponent<Hunter>();
+            hunter.ShouldShowHunterCam(true);
+
             hunterMonitor.DisplayHunterFeed(hunter.GetHunterFootageRef());
+
             playerController.OnDungeonHunterInitialized();
             CmdReportHunterReadyInDungeon();
         }

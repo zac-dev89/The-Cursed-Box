@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &8336174292343736178
+--- !u!1001 &4692932828542662509
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -50,15 +50,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3221069391240029147, guid: b601160e663ada945bc0dc9f68728d15, type: 3}
       propertyPath: m_Name
-      value: HunterVariant2
+      value: DungeonHunter Variant 2
       objectReference: {fileID: 0}
     - target: {fileID: 4288672907996119538, guid: b601160e663ada945bc0dc9f68728d15, type: 3}
       propertyPath: m_TargetTexture
       value: 
-      objectReference: {fileID: 8400000, guid: 6c6a81d2efd4b9e478f5948990560c93, type: 2}
+      objectReference: {fileID: 8400000, guid: 0ef0afb70da357c44bdc2810a877ebd0, type: 2}
     - target: {fileID: 6751179652123823502, guid: b601160e663ada945bc0dc9f68728d15, type: 3}
       propertyPath: _assetId
-      value: 177514033
+      value: 2401677578
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

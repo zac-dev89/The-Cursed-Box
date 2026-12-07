@@ -30,7 +30,8 @@ public class TabletopSeat : Interactable
 
         PlayerGameState PGS = playerRef.GetComponent<PlayerGameState>();
 
-        if (GameManager.Instance.gameState == GameState.DungeonEscape 
+        if (GameManager.Instance.gameState == GameState.DungeonEscape // Dungeon Victim
+            && PGS != null
             && PGS.entirePlayerState.playerDungeonVictimData.leaveDungeonMode
             && !PGS.entirePlayerState.playerDungeonVictimData.hasMadeItToSeat)
         {
