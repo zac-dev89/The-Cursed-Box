@@ -627,7 +627,7 @@ public class PlayerGameState : NetworkBehaviour
     {
         isMovingThroughGap = true;
         SERVER_CurrentGap = gapRef;
-        RpcMoveThroughGap(facingDirection, gapEntrance, SERVER_CurrentGap.GetComponent<BaseGap>().gapAnimation);
+        RpcMoveThroughGap(facingDirection, gapEntrance, SERVER_CurrentGap.GetComponent<BaseGap>().moveThroughGapAnimation);
     }
     [ClientRpc]
     public void RpcMoveThroughGap(Vector3 facingDirection, Vector3 gapEntrance, string gapAnimation)
@@ -765,6 +765,8 @@ public class PlayerGameState : NetworkBehaviour
         temp_EPS.playerDungeonHunterData = dungeonHunterData;
         entirePlayerState = temp_EPS;
 
+        dungeonHunterData.dungeonHunter.GetComponent<Hunter>().controllingPlayer = netIdentity;
+
         if (isOwned)
         {
             dungeonHunterData.dungeonHunter.AssignClientAuthority(connectionToClient);
@@ -784,10 +786,10 @@ public class PlayerGameState : NetworkBehaviour
 
         hunterOBJ.transform.rotation = dungeonHunterData.hunterSpawnROT;
 
-        
+        Hunter hunter = hunterOBJ.GetComponent<Hunter>();
+
         if (playerType == PlayerType.PlayerControlled && isLocalPlayer)
         {
-            Hunter hunter = hunterOBJ.GetComponent<Hunter>();
             hunter.ShouldShowHunterCam(true);
 
             hunterMonitor.DisplayHunterFeed(hunter.GetHunterFootageRef());
@@ -837,6 +839,8 @@ public class PlayerGameState : NetworkBehaviour
 
         NetworkIdentity hunterID = prevHunterData.dungeonHunter;
         NetworkIdentity hunterMonitorID = prevHunterData.dungeonHunterMonitor;
+
+        hunterID.GetComponent<Hunter>().controllingPlayer = null;
 
         if (isOwned)
         {

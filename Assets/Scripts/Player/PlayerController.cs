@@ -662,10 +662,12 @@ public class PlayerController : NetworkBehaviour
     {
         if (curr_hunterID == null) return;
         if (!curr_hunterID.isOwned) return;
+        if (curr_hunter == null) return;
+        if (curr_hunter.controllingPlayer != netIdentity) return;
 
         HunterInput curr_hunterInput = new HunterInput();
         curr_hunterInput.interactKeyDown = Input.GetKeyDown(Controls.primaryInteraction);
-        curr_hunterInput.lookInputX = Input.GetAxisRaw("Mouse X");
+        curr_hunterInput.lookInput = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
         curr_hunterInput.movementInput = GetMovementInput();
 
         curr_hunter.PlayerControlledHunter(curr_hunterInput);

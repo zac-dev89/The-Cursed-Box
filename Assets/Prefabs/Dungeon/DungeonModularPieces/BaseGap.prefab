@@ -31,6 +31,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8373114717878663834}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1390415572170287132
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8825664404897510290}
+  m_Layer: 0
+  m_Name: DestroyPoint2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8825664404897510290
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390415572170287132}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8373114717878663834}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5262639186533084141
 GameObject:
   m_ObjectHideFlags: 0
@@ -129,6 +160,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractablePassOver
   interactable: {fileID: 5239496609015447565}
+--- !u!1 &6617038097220208522
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5568994054863358735}
+  m_Layer: 0
+  m_Name: DestroyPoint1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5568994054863358735
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6617038097220208522}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8373114717878663834}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8420861335764708205
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,6 +225,8 @@ Transform:
   - {fileID: 8680883487416881838}
   - {fileID: 2730651728776175171}
   - {fileID: 2646144477569595450}
+  - {fileID: 5568994054863358735}
+  - {fileID: 8825664404897510290}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5239496609015447565
@@ -182,6 +246,10 @@ MonoBehaviour:
   syncInterval: 0
   entryPoint1: {fileID: 2730651728776175171}
   entryPoint2: {fileID: 2646144477569595450}
+  destroyPoint1: {fileID: 5568994054863358735}
+  destroyPoint2: {fileID: 8825664404897510290}
+  moveThroughGapAnimation: 
+  destroyGapAnimation: 
 --- !u!114 &8856917898359645282
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,9 +1,11 @@
 using UnityEngine;
 using Mirror;
+using System.Collections;
+using System.Collections.Generic;
 
 public struct HunterInput
 {
-    public float lookInputX;
+    public Vector2 lookInput;
     public Vector2 movementInput;
     public bool interactKeyDown;
 }
@@ -14,6 +16,7 @@ public class Hunter : NetworkBehaviour
     public Transform FPS_hunterCam;
     public CharacterController hunterCC;
     public Camera hunterCam;
+    public Animator hunterAnimController;
 
     [Header("Hunter Movement")]
     public float hunterSpeed = 10f;
@@ -23,30 +26,41 @@ public class Hunter : NetworkBehaviour
 
     public float hunterHeight = 1f;
 
+    [Header("Hunter Interaction")]
+    public float hunterInteractDist = 2.5f;
+    private bool hasHunterInteractHit;
+    RaycastHit hunterInteract;
+     
+
     [Header("Hunter State")]
+    [SyncVar] public NetworkIdentity controllingPlayer;
     [SyncVar] public bool isDestroyingGap;
+    NetworkIdentity SERVER_CurrentGap;
+
+    [Header("Destroying Gaps")]
+    public float initialDestroyGapTransitionTime = 0.2f;
 
     private void Start()
     {
-        //if (isLocalPlayer) // DEBUGGING ONLY
-        //{
-        //    ShouldShowHunterCam(true);
-        //    Cursor.lockState = CursorLockMode.Locked;
-        //    Cursor.visible = false;
-        //}
+        if (isLocalPlayer) // DEBUGGING ONLY
+        {
+            ShouldShowHunterCam(true);
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
     private void Update()
     {
-        //if (isLocalPlayer)
-        //{
-        //    // DEBUGGING ONLY
-        //    HunterInput curr_hunterInput = new HunterInput();
-        //    curr_hunterInput.interactKeyDown = Input.GetKeyDown(Controls.primaryInteraction);
-        //    curr_hunterInput.lookInputX = Input.GetAxisRaw("Mouse X");
-        //    curr_hunterInput.movementInput = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
-        //
-        //    DEBUG_PlayerControlledHunter(curr_hunterInput);
-        //}
+        if (isLocalPlayer)
+        {
+            // DEBUGGING ONLY
+            HunterInput curr_hunterInput = new HunterInput();
+            curr_hunterInput.interactKeyDown = Input.GetKeyDown(Controls.primaryInteraction);
+            curr_hunterInput.lookInput = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
+            curr_hunterInput.movementInput = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
+        
+            DEBUG_PlayerControlledHunter(curr_hunterInput);
+        }
     }
 
     public void ShouldShowHunterCam(bool show)
@@ -59,7 +73,8 @@ public class Hunter : NetworkBehaviour
         return hunterCam.targetTexture;
     }
 
-    // PLAYER CONTROLLEDsddefre
+    // PLAYER CONTROLLED
+
     #region Player Controlling Hunter
     [Header("Player Hunter Movement")]
     Vector3 inputDirection;
@@ -69,17 +84,31 @@ public class Hunter : NetworkBehaviour
     {
         if (GameManager.Instance.gameState != GameState.Dungeon) return;
 
-        HunterLookAround(hunterInput.lookInputX);
+        HunterLookAround(hunterInput.lookInput);
         HunterMovement(hunterInput.movementInput);
+
+        InteractionCheck();
+
+        if (hunterInput.interactKeyDown && hasHunterInteractHit)
+        {
+            TryHunterInteract(hunterInteract, FPS_hunterCam.position, FPS_hunterCam.forward);
+        }
     }
 
     private void DEBUG_PlayerControlledHunter(HunterInput hunterInput)
     {
-        HunterLookAround(hunterInput.lookInputX);
+        HunterLookAround(hunterInput.lookInput);
         HunterMovement(hunterInput.movementInput);
+
+        InteractionCheck();
+
+        if (hunterInput.interactKeyDown && hasHunterInteractHit)
+        {
+            TryHunterInteract(hunterInteract, FPS_hunterCam.position, FPS_hunterCam.forward);
+        }
     }
 
-    private void HunterLookAround(float lookXInput)
+    private void HunterLookAround(Vector2 lookInput)
     {
         // Get current camera rotation
         Vector3 lookRot = FPS_hunterCam.localEulerAngles;
@@ -88,10 +117,11 @@ public class Hunter : NetworkBehaviour
         lookRot.y = Mathf.DeltaAngle(0f, lookRot.y);
 
         // Apply mouse input
-        lookRot.y += lookXInput * Controls.sensX;
+        lookRot.y += lookInput.x * Controls.sensX;
+        lookRot.x += -lookInput.y * Controls.sensY;
 
         // Clamp pitch
-        lookRot.x = Mathf.Clamp(lookRot.x, -80f, 80f);
+        lookRot.x = Mathf.Clamp(lookRot.x, 0f, 50f);
 
         // Transfer camera yaw to player
         float playerYaw = transform.eulerAngles.y + lookRot.y;
@@ -151,6 +181,153 @@ public class Hunter : NetworkBehaviour
         // Apply movement.
         hunterCC.Move(dungeonHunterVelocity * Time.deltaTime);
     }
+
+
+    private void InteractionCheck()
+    {
+        hasHunterInteractHit = Physics.Raycast(FPS_hunterCam.position, FPS_hunterCam.forward, out hunterInteract, hunterInteractDist);
+    }
+
+    private void TryHunterInteract(RaycastHit interactHit, Vector3 origin, Vector3 direction)
+    {
+        Interactable tempInteractable = hunterInteract.collider.GetComponent<Interactable>();
+        InteractablePassOver tempInteractablePassOver = hunterInteract.collider.GetComponent<InteractablePassOver>();
+
+        Debug.Log("Interacted Object: " + interactHit.collider.gameObject.name);
+
+        if (tempInteractable != null && tempInteractable.CanInteract(hunterInteract.collider.gameObject, this.netIdentity).canInteract)
+        {
+            // CMD Interact
+            CmdTryHunterInteract(origin, direction);
+        }
+        else if (tempInteractablePassOver != null && tempInteractablePassOver.GetInteractableTarget().CanInteract(hunterInteract.collider.gameObject, this.netIdentity).canInteract)
+        {
+            // CMD Interact Passover
+            CmdTryHunterInteract(origin, direction);
+        }
+    }
+    [Command]
+    private void CmdTryHunterInteract(Vector3 origin, Vector3 direction)
+    {
+        RaycastHit serverInteractHit;
+        bool hasServerInteractHit = Physics.Raycast(origin, direction, out serverInteractHit, 100f);
+
+        if (!hasServerInteractHit) return;
+
+        Interactable tempInteractable = serverInteractHit.collider.GetComponent<Interactable>();
+        InteractablePassOver tempInteractablePassOver = serverInteractHit.collider.GetComponent<InteractablePassOver>();
+
+        if (tempInteractable != null && tempInteractable.CanInteract(serverInteractHit.collider.gameObject, this.netIdentity).canInteract)
+        {
+            // Interact
+            tempInteractable.ServerInteract(serverInteractHit.collider.gameObject, this.netIdentity);
+        }
+        else if (tempInteractablePassOver != null && tempInteractablePassOver.GetInteractableTarget().CanInteract(serverInteractHit.collider.gameObject, this.netIdentity).canInteract)
+        {
+            // Interact Passover
+            tempInteractablePassOver.GetInteractableTarget().ServerInteract(serverInteractHit.collider.gameObject, this.netIdentity);
+        }
+    }
+
     #endregion
+
     // AI CONTROLLED
+
+
+    // Hunter Interactions
+
+    [Server]
+    public void ServerHunterDestroyGap(Vector3 destroyDir, Vector3 destroyPos, NetworkIdentity gapID)
+    {
+        isDestroyingGap = true;
+        SERVER_CurrentGap = gapID;
+
+        Debug.Log("DESTROY GAP");
+
+        RpcHunterDestroyGap(destroyDir, destroyPos, gapID.GetComponent<BaseGap>().destroyGapAnimation);
+    }
+    [ClientRpc]
+    public void RpcHunterDestroyGap(Vector3 destroyDir, Vector3 destroyPos, string destroyAnimation)
+    {
+        isDestroyingGap = true;
+
+        PlayerGameState controllingPGS = null;
+        if (controllingPlayer != null) controllingPGS = controllingPlayer.GetComponent<PlayerGameState>();
+
+        if (controllingPGS != null && controllingPGS.playerType == PlayerType.PlayerControlled)
+        {
+            // Turn off controller
+            hunterCC.enabled = false;
+        }
+        else if (controllingPGS != null && controllingPGS.playerType == PlayerType.AIControlled)
+        {
+            // Turn off AI nav agent
+        }
+        else
+        {
+            // TESTING purposes only
+            hunterCC.enabled = false;
+        }
+    
+        StartCoroutine(GetInDestroyPosition(destroyDir, destroyPos, destroyAnimation));
+    }
+    IEnumerator GetInDestroyPosition(Vector3 destroyDir, Vector3 destroyPos, string destroyAnimation)
+    {
+        float elapsedTime = 0f;
+
+        destroyPos.y = transform.position.y;
+    
+        Quaternion initialFacingRotation = transform.rotation;
+        Quaternion targetFacingRotation = Quaternion.LookRotation(destroyDir);
+        Quaternion initialCameraRotation = FPS_hunterCam.localRotation;
+    
+        Vector3 initialPlayerPos = transform.position;
+    
+        // First move player to gap entrance
+        while (elapsedTime < initialDestroyGapTransitionTime)
+        {
+            elapsedTime += Time.deltaTime;
+    
+            float t = Mathf.Clamp01(elapsedTime / initialDestroyGapTransitionTime);
+    
+            transform.rotation = Quaternion.Lerp(initialFacingRotation, targetFacingRotation, t);
+            transform.position = Vector3.Lerp(initialPlayerPos, destroyPos, t);
+            FPS_hunterCam.localRotation = Quaternion.Lerp(initialCameraRotation, Quaternion.Euler(0, 0, 0), t);
+    
+            yield return null;
+        }
+
+        hunterAnimController.Play(destroyAnimation, 0, 0f);
+    }
+
+    [Server]
+    public void ServerFinishedDestroyingGap()
+    {
+        isDestroyingGap = false;
+        SERVER_CurrentGap = null;
+
+        RpcFinishedDestroyingGap();
+    }
+    [ClientRpc]
+    private void RpcFinishedDestroyingGap()
+    {
+        PlayerGameState controllingPGS = null;
+        if (controllingPlayer != null) controllingPGS = controllingPlayer.GetComponent<PlayerGameState>();
+
+        if (controllingPGS != null && controllingPGS.playerType == PlayerType.PlayerControlled)
+        {
+            // Turn on controller
+            hunterCC.enabled = true;
+        }
+        else if (controllingPGS != null && controllingPGS.playerType == PlayerType.AIControlled)
+        {
+            // Turn on AI nav agent
+        }
+        else
+        {
+            // TESTING purposes only
+            hunterCC.enabled = true;
+        }
+    }
+
 }

@@ -7,8 +7,15 @@ public class BaseGap : Interactable
     public Transform entryPoint1;
     public Transform entryPoint2;
 
+    [Space]
+
+    public Transform destroyPoint1;
+    public Transform destroyPoint2;
+
     [Header("Gap Variables")]
-    public string gapAnimation;
+    public string moveThroughGapAnimation;
+    public string destroyGapAnimation;
+
     [SyncVar] private bool inInteractionCooldown;
     [SyncVar] private bool isGapBoardedUp;
 
@@ -26,7 +33,7 @@ public class BaseGap : Interactable
             canInteract.canInteract = true;
             canInteract.interactType = "MoveThrough";
         }
-        else if (hunter != null && !hunter.isDestroyingGap && !isGapBoardedUp)
+        else if (hunter != null && !hunter.isDestroyingGap && !isGapBoardedUp && !inInteractionCooldown)
         {
             canInteract.canInteract = true;
             canInteract.interactType = "Destroy";
@@ -43,8 +50,13 @@ public class BaseGap : Interactable
         {
             ServerMoveThroughGap(playerRef);
         }
+        else if (interactResult.interactType == "Destroy")
+        {
+            ServerDestroyGap(playerRef);
+        }
     }
 
+    // MOVE THROUGH GAP
     [Server]
     private void ServerMoveThroughGap(NetworkIdentity playerRef)
     {
@@ -69,6 +81,37 @@ public class BaseGap : Interactable
     [Server]
     public void ServerFinishedMovingThroughGap()
     {
+        inInteractionCooldown = false;
+    }
+
+    // DESTROY GAP
+    [Server]
+    private void ServerDestroyGap(NetworkIdentity hunterRef)
+    {
+        float distDestroyPoint1 = Vector3.Distance(destroyPoint1.position, hunterRef.transform.position);
+        float distDestroyPoint2 = Vector3.Distance(destroyPoint2.position, hunterRef.transform.position);
+
+        Transform gapDestroy = null;
+
+        if (distDestroyPoint1 < distDestroyPoint2)
+        {
+            gapDestroy = destroyPoint1;
+        }
+        else if (distDestroyPoint1 >= distDestroyPoint2)
+        {
+            gapDestroy = destroyPoint2;
+        }
+
+        inInteractionCooldown = true;
+
+        Hunter hunter = hunterRef.GetComponent<Hunter>();
+        hunter.ServerHunterDestroyGap(gapDestroy.forward, gapDestroy.position, netIdentity);
+    }
+
+    [Server]
+    private void ServerFinishedDestroyingGap()
+    {
+        isGapBoardedUp = true;
         inInteractionCooldown = false;
     }
 }
