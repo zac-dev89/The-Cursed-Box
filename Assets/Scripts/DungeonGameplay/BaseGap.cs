@@ -12,6 +12,10 @@ public class BaseGap : Interactable
     public Transform destroyPoint1;
     public Transform destroyPoint2;
 
+    [Space]
+
+    public GameObject wallDestroyedMesh;
+
     [Header("Gap Variables")]
     public string moveThroughGapAnimation;
     public string destroyGapAnimation;
@@ -19,7 +23,10 @@ public class BaseGap : Interactable
     [SyncVar] private bool inInteractionCooldown;
     [SyncVar] private bool isGapBoardedUp;
 
-
+    private void Start()
+    {
+        wallDestroyedMesh.SetActive(false);
+    }
 
     public override CanInteractResult CanInteract(GameObject hitObject, NetworkIdentity playerRef)
     {
@@ -109,9 +116,16 @@ public class BaseGap : Interactable
     }
 
     [Server]
-    private void ServerFinishedDestroyingGap()
+    public void ServerFinishedDestroyingGap()
     {
         isGapBoardedUp = true;
         inInteractionCooldown = false;
+
+        RpcFinishedDestroyingGap();
+    }
+    [ClientRpc]
+    private void RpcFinishedDestroyingGap()
+    {
+        wallDestroyedMesh.SetActive(true);
     }
 }

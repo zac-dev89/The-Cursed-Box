@@ -16,6 +16,7 @@ public class PlayerController : NetworkBehaviour
 
 
     [Header("Interaction")]
+    public LayerMask whatIsInteractable;
     public float interactionDistance = 2.5f;
     bool hasInteractHit;
     RaycastHit interactHit;
@@ -80,12 +81,12 @@ public class PlayerController : NetworkBehaviour
     #region Interaction
     private void InteractionChecking()
     {
-        hasInteractHit = Physics.Raycast(FPSCamera.position, FPSCamera.forward, out interactHit, interactionDistance);
+        hasInteractHit = Physics.Raycast(FPSCamera.position, FPSCamera.forward, out interactHit, interactionDistance, whatIsInteractable);
     }
     private void CursorInteractionChecking()
     {
         cursorInteractRay = camera.ScreenPointToRay(Input.mousePosition);
-        hasCursorInteractHit = Physics.Raycast(cursorInteractRay, out cursorInteractHit);
+        hasCursorInteractHit = Physics.Raycast(cursorInteractRay, out cursorInteractHit, whatIsInteractable);
 
         if (!hasCursorInteractHit)
         {

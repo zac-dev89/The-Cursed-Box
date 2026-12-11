@@ -1688,6 +1688,9 @@ MonoBehaviour:
   gameplayUIHandler: {fileID: 973100719465778100}
   characterController: {fileID: -133166978575821635}
   playerControllerEnabled: 0
+  whatIsInteractable:
+    serializedVersion: 2
+    m_Bits: 64
   interactionDistance: 2.5
   isCursorOnInteractable: 0
   tabletopFOV: 60

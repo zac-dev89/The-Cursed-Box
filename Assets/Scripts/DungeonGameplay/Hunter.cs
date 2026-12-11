@@ -27,6 +27,7 @@ public class Hunter : NetworkBehaviour
     public float hunterHeight = 1f;
 
     [Header("Hunter Interaction")]
+    public LayerMask whatIsInteractable;
     public float hunterInteractDist = 2.5f;
     private bool hasHunterInteractHit;
     RaycastHit hunterInteract;
@@ -44,6 +45,7 @@ public class Hunter : NetworkBehaviour
     {
         if (isLocalPlayer) // DEBUGGING ONLY
         {
+            hunterCC.enabled = true;
             ShouldShowHunterCam(true);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -83,6 +85,8 @@ public class Hunter : NetworkBehaviour
     public void PlayerControlledHunter(HunterInput hunterInput)
     {
         if (GameManager.Instance.gameState != GameState.Dungeon) return;
+        if (!hunterCC.enabled) return;
+        if (IsDungeonHunterFrozen()) return;
 
         HunterLookAround(hunterInput.lookInput);
         HunterMovement(hunterInput.movementInput);
@@ -97,6 +101,8 @@ public class Hunter : NetworkBehaviour
 
     private void DEBUG_PlayerControlledHunter(HunterInput hunterInput)
     {
+        if (IsDungeonHunterFrozen()) return;
+
         HunterLookAround(hunterInput.lookInput);
         HunterMovement(hunterInput.movementInput);
 
@@ -185,15 +191,13 @@ public class Hunter : NetworkBehaviour
 
     private void InteractionCheck()
     {
-        hasHunterInteractHit = Physics.Raycast(FPS_hunterCam.position, FPS_hunterCam.forward, out hunterInteract, hunterInteractDist);
+        hasHunterInteractHit = Physics.Raycast(FPS_hunterCam.position, FPS_hunterCam.forward, out hunterInteract, hunterInteractDist, whatIsInteractable);
     }
 
     private void TryHunterInteract(RaycastHit interactHit, Vector3 origin, Vector3 direction)
     {
         Interactable tempInteractable = hunterInteract.collider.GetComponent<Interactable>();
         InteractablePassOver tempInteractablePassOver = hunterInteract.collider.GetComponent<InteractablePassOver>();
-
-        Debug.Log("Interacted Object: " + interactHit.collider.gameObject.name);
 
         if (tempInteractable != null && tempInteractable.CanInteract(hunterInteract.collider.gameObject, this.netIdentity).canInteract)
         {
@@ -210,7 +214,7 @@ public class Hunter : NetworkBehaviour
     private void CmdTryHunterInteract(Vector3 origin, Vector3 direction)
     {
         RaycastHit serverInteractHit;
-        bool hasServerInteractHit = Physics.Raycast(origin, direction, out serverInteractHit, 100f);
+        bool hasServerInteractHit = Physics.Raycast(origin, direction, out serverInteractHit, 100f, whatIsInteractable);
 
         if (!hasServerInteractHit) return;
 
@@ -229,6 +233,11 @@ public class Hunter : NetworkBehaviour
         }
     }
 
+    private bool IsDungeonHunterFrozen()
+    {
+        return isDestroyingGap;
+    }
+
     #endregion
 
     // AI CONTROLLED
@@ -241,8 +250,6 @@ public class Hunter : NetworkBehaviour
     {
         isDestroyingGap = true;
         SERVER_CurrentGap = gapID;
-
-        Debug.Log("DESTROY GAP");
 
         RpcHunterDestroyGap(destroyDir, destroyPos, gapID.GetComponent<BaseGap>().destroyGapAnimation);
     }
@@ -304,6 +311,8 @@ public class Hunter : NetworkBehaviour
     public void ServerFinishedDestroyingGap()
     {
         isDestroyingGap = false;
+
+        SERVER_CurrentGap.GetComponent<BaseGap>().ServerFinishedDestroyingGap();
         SERVER_CurrentGap = null;
 
         RpcFinishedDestroyingGap();

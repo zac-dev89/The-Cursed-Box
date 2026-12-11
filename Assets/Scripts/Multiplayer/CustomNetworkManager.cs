@@ -76,11 +76,13 @@ public class CustomNetworkManager : NetworkManager
                 //Debug.Log("Switch To AI Controller");
                 targetPlayerGameState.ServerSwitchToAIController();
 
-                NetworkIdentity temp_Hunter = targetPlayerGameState.entirePlayerState.playerDungeonHunterData.dungeonHunter;
-                if (temp_Hunter != null)
+                NetworkIdentity temp_HunterID = targetPlayerGameState.entirePlayerState.playerDungeonHunterData.dungeonHunter;
+                if (temp_HunterID != null)
                 {
                     Debug.Log("Remove authority on hunter");
-                    temp_Hunter.RemoveClientAuthority();
+                    Hunter temp_hunter = temp_HunterID.GetComponent<Hunter>();
+                    temp_hunter.hunterCC.enabled = true;
+                    temp_HunterID.RemoveClientAuthority();
                 }
 
 

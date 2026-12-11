@@ -313,7 +313,7 @@ GameObject:
   - component: {fileID: 7470034811186057633}
   - component: {fileID: 3463165239824817965}
   - component: {fileID: 8762159669046620005}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Chair
   m_TagString: Untagged
   m_Icon: {fileID: 0}

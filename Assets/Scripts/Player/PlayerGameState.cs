@@ -676,6 +676,7 @@ public class PlayerGameState : NetworkBehaviour
     {
         isMovingThroughGap = false;
         SERVER_CurrentGap.GetComponent<BaseGap>().ServerFinishedMovingThroughGap();
+        SERVER_CurrentGap = null;
         RpcFinishedTraversingGap();
     }
     [ClientRpc]
@@ -767,10 +768,12 @@ public class PlayerGameState : NetworkBehaviour
 
         dungeonHunterData.dungeonHunter.GetComponent<Hunter>().controllingPlayer = netIdentity;
 
-        if (isOwned)
+
+        if (connectionToClient != null)
         {
             dungeonHunterData.dungeonHunter.AssignClientAuthority(connectionToClient);
         }
+        
     }
 
     private void OnDungeonHunter(PlayerDungeonHunter OLD_dungeonHunterData, PlayerDungeonHunter dungeonHunterData)
@@ -792,6 +795,7 @@ public class PlayerGameState : NetworkBehaviour
         {
             hunter.ShouldShowHunterCam(true);
 
+            hunter.hunterCC.enabled = true;
             hunterMonitor.DisplayHunterFeed(hunter.GetHunterFootageRef());
 
             playerController.OnDungeonHunterInitialized();
@@ -799,7 +803,12 @@ public class PlayerGameState : NetworkBehaviour
         }
         else if (playerType == PlayerType.AIControlled && NetworkServer.active)
         {
+            hunter.hunterCC.enabled = false;
             ServerReportHunterReadyInDungeon();
+        }
+        else if (!isLocalPlayer)
+        {
+            hunter.hunterCC.enabled = false;
         }
     }
 
@@ -837,20 +846,32 @@ public class PlayerGameState : NetworkBehaviour
         temp_EPS.playerDungeonHunterData = new PlayerDungeonHunter();
         entirePlayerState = temp_EPS;
 
+
         NetworkIdentity hunterID = prevHunterData.dungeonHunter;
         NetworkIdentity hunterMonitorID = prevHunterData.dungeonHunterMonitor;
 
-        hunterID.GetComponent<Hunter>().controllingPlayer = null;
+        hunterID.RemoveClientAuthority();
 
-        if (isOwned)
-        {
-            hunterID.RemoveClientAuthority();
-        }
+        Hunter hunter = hunterID.GetComponent<Hunter>();
+
+        hunter.controllingPlayer = null;
+        RpcEjectHunterFromDungeon(prevHunterData);
+    }
+
+    [ClientRpc]
+    private void RpcEjectHunterFromDungeon(PlayerDungeonHunter prevHunterData)
+    {
+        NetworkIdentity hunterID = prevHunterData.dungeonHunter;
+        NetworkIdentity hunterMonitorID = prevHunterData.dungeonHunterMonitor;
+
+        Hunter hunter = hunterID.GetComponent<Hunter>();
+
+        hunter.controllingPlayer = null;
+        hunter.hunterCC.enabled = false;
 
         HunterMonitor hunterMonitor = hunterMonitorID.GetComponent<HunterMonitor>();
         hunterMonitor.ShouldShowMonitor(false);
 
-        Hunter hunter = hunterID.GetComponent<Hunter>();
         hunter.ShouldShowHunterCam(false);
     }
 
